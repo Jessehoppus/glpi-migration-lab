@@ -1,0 +1,24 @@
+# Linux
+*.log
+
+# VSCode
+.vscode/
+
+# Python
+__pycache__/
+
+# Banco
+*.sql
+
+# Backup
+backup/
+
+# Docker
+.env
+
+# Cache
+_cache/
+_assets/
+
+# Temporários
+*.tmp

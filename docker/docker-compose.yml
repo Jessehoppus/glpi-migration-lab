@@ -1,0 +1,40 @@
+services:
+
+  glpi:
+    image: diouxx/glpi
+    container_name: glpi
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      - glpi-mysql
+
+    restart: always
+
+
+  glpi-mysql:
+
+    image: mariadb:11
+
+    container_name: glpi-mysql
+
+    environment:
+
+      MYSQL_ROOT_PASSWORD: RootPassword
+
+      MYSQL_DATABASE: glpi
+
+      MYSQL_USER: glpi
+
+      MYSQL_PASSWORD: GLPIpassword
+
+    restart: always
+
+    volumes:
+
+      - mysql_data:/var/lib/mysql
+
+volumes:
+
+  mysql_data:
